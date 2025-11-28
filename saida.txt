@@ -1,0 +1,174 @@
+=== SISTEMA DE ALOCACAO DE EQUIPES DE RESGATE ===
+
+=== OCORRENCIA 1 ===
+Ocorrencia: o1 (incendio, norte, urgente, 40 km)
+Status: ALOCADO COM SUCESSO
+Equipe: eq1
+Veiculo: v1
+Turno: noite
+Justificativa: 
+  - equipe_compativel(bombeiro,incendio)
+  - recursos_adequados([caminhao,escada,mangueira,extintor],incendio)
+  - veiculo_compativel(caminhao,incendio)
+  - veiculo_alcance(100,40)
+  - regiao_proxima(centro,norte)
+  - prioridade(urgente)
+  - disponivel(eq1,noite)
+  - disponivel(v1,noite)
+
+
+=== OCORRENCIA 2 ===
+Ocorrencia: o2 (acidente, centro, normal, 20 km)
+Status: ALOCADO COM SUCESSO
+Equipe: eq3
+Veiculo: v2
+Turno: manha
+Justificativa: 
+  - equipe_compativel(medico,acidente)
+  - recursos_adequados([ambulancia,desfibrilador,oxigenio],acidente)
+  - veiculo_compativel(ambulancia,acidente)
+  - veiculo_alcance(150,20)
+  - regiao_proxima(leste,centro)
+  - prioridade(normal)
+  - disponivel(eq3,manha)
+  - disponivel(v2,manha)
+
+
+=== OCORRENCIA 3 ===
+Ocorrencia: o3 (enchente, sul, urgente, 50 km)
+Status: ALOCADO COM SUCESSO
+Equipe: eq5
+Veiculo: v3
+Turno: noite
+Justificativa: 
+  - equipe_compativel(defesa_civil,enchente)
+  - recursos_adequados([barco,gerador,bomba_agua],enchente)
+  - veiculo_compativel(barco,enchente)
+  - veiculo_alcance(60,50)
+  - regiao_proxima(sul,sul)
+  - prioridade(urgente)
+  - disponivel(eq5,noite)
+  - disponivel(v3,noite)
+
+
+=== OCORRENCIA 4 ===
+Ocorrencia: o4 (acidente, leste, urgente, 30 km)
+Status: ALOCADO COM SUCESSO
+Equipe: eq3
+Veiculo: v2
+Turno: manha
+Justificativa: 
+  - equipe_compativel(medico,acidente)
+  - recursos_adequados([ambulancia,desfibrilador,oxigenio],acidente)
+  - veiculo_compativel(ambulancia,acidente)
+  - veiculo_alcance(150,30)
+  - regiao_proxima(leste,leste)
+  - prioridade(urgente)
+  - disponivel(eq3,manha)
+  - disponivel(v2,manha)
+
+
+=== OCORRENCIA 5 ===
+Ocorrencia: o5 (incendio, centro, normal, 15 km)
+Status: ALOCADO COM SUCESSO
+Equipe: eq1
+Veiculo: v1
+Turno: noite
+Justificativa: 
+  - equipe_compativel(bombeiro,incendio)
+  - recursos_adequados([caminhao,escada,mangueira,extintor],incendio)
+  - veiculo_compativel(caminhao,incendio)
+  - veiculo_alcance(100,15)
+  - regiao_proxima(centro,centro)
+  - prioridade(normal)
+  - disponivel(eq1,noite)
+  - disponivel(v1,noite)
+
+
+=== OCORRENCIA 6 ===
+Ocorrencia: o6 (enchente, norte, urgente, 45 km)
+Status: ALOCADO COM SUCESSO
+Equipe: eq6
+Veiculo: v3
+Turno: manha
+Justificativa: 
+  - equipe_compativel(defesa_civil,enchente)
+  - recursos_adequados([barco,cordas],enchente)
+  - veiculo_compativel(barco,enchente)
+  - veiculo_alcance(60,45)
+  - regiao_proxima(norte,norte)
+  - prioridade(urgente)
+  - disponivel(eq6,manha)
+  - disponivel(v3,manha)
+
+
+=== OCORRENCIA 7 ===
+Ocorrencia: o7 (desabamento, oeste, urgente, 70 km)
+Status: ALOCADO COM SUCESSO
+Equipe: eq1
+Veiculo: v1
+Turno: noite
+Justificativa: 
+  - equipe_compativel(bombeiro,desabamento)
+  - recursos_adequados([caminhao,escada,mangueira,extintor],desabamento)
+  - veiculo_compativel(caminhao,desabamento)
+  - veiculo_alcance(100,70)
+  - regiao_proxima(centro,oeste)
+  - prioridade(urgente)
+  - disponivel(eq1,noite)
+  - disponivel(v1,noite)
+
+
+=== OCORRENCIA 8 ===
+Ocorrencia: o8 (acidente, sul, normal, 35 km)
+Status: ALOCADO COM SUCESSO
+Equipe: eq3
+Veiculo: v2
+Turno: manha
+Justificativa: 
+  - equipe_compativel(medico,acidente)
+  - recursos_adequados([ambulancia,desfibrilador,oxigenio],acidente)
+  - veiculo_compativel(ambulancia,acidente)
+  - veiculo_alcance(150,35)
+  - regiao_proxima(leste,sul)
+  - prioridade(normal)
+  - disponivel(eq3,manha)
+  - disponivel(v2,manha)
+
+
+=== OCORRENCIA 9 ===
+Ocorrencia: o9 (incendio, leste, urgente, 55 km)
+Status: ALOCADO COM SUCESSO
+Equipe: eq1
+Veiculo: v1
+Turno: noite
+Justificativa: 
+  - equipe_compativel(bombeiro,incendio)
+  - recursos_adequados([caminhao,escada,mangueira,extintor],incendio)
+  - veiculo_compativel(caminhao,incendio)
+  - veiculo_alcance(100,55)
+  - regiao_proxima(centro,leste)
+  - prioridade(urgente)
+  - disponivel(eq1,noite)
+  - disponivel(v1,noite)
+
+
+=== OCORRENCIA 10 ===
+Ocorrencia: o10 (enchente, centro, normal, 25 km)
+Status: ALOCADO COM SUCESSO
+Equipe: eq5
+Veiculo: v3
+Turno: noite
+Justificativa: 
+  - equipe_compativel(defesa_civil,enchente)
+  - recursos_adequados([barco,gerador,bomba_agua],enchente)
+  - veiculo_compativel(barco,enchente)
+  - veiculo_alcance(60,25)
+  - regiao_proxima(sul,centro)
+  - prioridade(normal)
+  - disponivel(eq5,noite)
+  - disponivel(v3,noite)
+
+
+
+=== FIM DA EXECUCAO ===
