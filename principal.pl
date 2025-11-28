@@ -16,7 +16,7 @@ main :-
     % Carrega fatos de entrada
     consult('entrada.txt'),
 
-    % Abre arquivo de saída
+    % Abre arquivo de saÃ­da
     open('saida.txt', write, Out),
     set_output(Out),
 
@@ -28,17 +28,26 @@ main :-
 % --------------------------------------------
 % GERA_RELATORIO/0
 % --------------------------------------------
-% Gera um relatório simples com:
-%   - melhor alocação para cada ocorrência
+% Gera um relatÃ³rio com:
+%   - melhor alocaÃ§Ã£o para cada ocorrÃªncia (via explicacao_solucao/2)
 %   - justificativa ou motivo de falha
+%   - explicaÃ§Ãµes completas (via explicacao_completa/2)
 % --------------------------------------------
 gerar_relatorio :-
     write('=== SISTEMA DE ALOCACAO DE EQUIPES DE RESGATE ==='), nl, nl,
     listar_alocacoes,
     nl,
+    write('=== EXPLICACOES COMPLETAS POR OCORRENCIA ==='), nl, nl,
+    listar_explicacoes_completas,
+    nl,
     write('=== FIM DA EXECUCAO ==='), nl.
 
+% --------------------------------------------
+% LISTAR_ALOCACOES/0
+% --------------------------------------------
 % Lista todas as ocorrencias e tenta alocar
+% usando explicacao_solucao/2 (sucesso/falha)
+% --------------------------------------------
 listar_alocacoes :-
     findall(O, ocorrencia(O, _, _, _, _), Ocorrencias),
     listar_alocacoes(Ocorrencias, 1).
@@ -69,3 +78,21 @@ imprimir_justificativa([]).
 imprimir_justificativa([J|Js]) :-
     format('  - ~w~n', [J]),
     imprimir_justificativa(Js).
+
+% --------------------------------------------
+% LISTAR_EXPLICACOES_COMPLETAS/0
+% --------------------------------------------
+% Para cada ocorrencia na base, chama
+% explicacao_completa/2 e imprime o termo
+% estruturado (sucesso/4 ou falha/2)
+% --------------------------------------------
+listar_explicacoes_completas :-
+    findall(O, ocorrencia(O, _, _, _, _), Ocorrencias),
+    listar_explicacoes_completas(Ocorrencias).
+
+listar_explicacoes_completas([]).
+listar_explicacoes_completas([O|Outros]) :-
+    format('[OCORRENCIA ~w]~n', [O]),
+    explicacao_completa(O, Exp),
+    format('~w~n~n', [Exp]),
+    listar_explicacoes_completas(Outros).

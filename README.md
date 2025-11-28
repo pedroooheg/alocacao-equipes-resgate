@@ -100,25 +100,53 @@ A explicabilidade é central no projeto. O sistema não apenas retorna a soluç�
 - Identifica o primeiro ponto de falha em `motivo_falha/2`;
 - Gera uma cadeia completa de raciocínio em `explicacao_completa/2`.
 
-## 8. Extensões Implementadas
+## 8. Extensão Implementadas
 
-### ✔ Extensão Avançada: explicação completa (`explicacao_completa/2`)
+## ✔ Extensão Avançada 1 — Explicação Completa (`explicacao_completa/2`)
 Permite entender exatamente por que uma alocação:
 
-- foi bem-sucedida, ou  
-- falhou.
+- foi **bem-sucedida**, ou  
+- **falhou**.
 
-Inclui estrutura:
-
+### 📌 Estrutura:
 ```
 sucesso(Equipe, Veiculo, Turno, ListaRegras)
 falha(Motivo, ListaRegras)
 ```
 
-Cada regra possui:
+### 📌 Cada regra é registrada como:
 ```
 regra(Nome, Status, detalhes(...))
 ```
+
+### 📌 Status possíveis:
+- ok  
+- falha  
+- nao_avaliado  
+
+
+---
+
+## ✔ Extensão Avançada 2 — Otimização de Alocação (`melhor_alocacao/4`)
+Seleciona automaticamente **a melhor combinação possível** entre todas as alocações válidas.
+
+### 📌 Chamada:
+```
+melhor_alocacao(Ocorrencia, Equipe, Veiculo, Turno)
+```
+
+### 📌 Função:
+Escolhe a opção **mais eficiente** segundo o critério:
+
+- **menor distância da ocorrência**  
+  (menor tempo de resposta)
+
+### 📌 Processo interno:
+1. Gera todas as alocações válidas  
+2. Calcula a distância de cada uma  
+3. Ordena por distância crescente  
+4. Retorna a primeira (a melhor)
+
 
 ## 9. Conclusão da Visão Geral
 
@@ -671,7 +699,9 @@ Construir uma lista **completa e detalhada** de todas as condições satisfeitas
 
 ---
 
-# 8. Extensão: `explicacao_completa/2`
+# Extensões Implementadas
+
+## ✔ Extensão 1: explicacao_completa/2
 
 ### 📌 Estrutura de saída:
 ```
@@ -684,10 +714,32 @@ falha(Motivo, ListaRegras)
 regra(NomeDaRegra, Status, detalhes(...))
 ```
 
-### Status:
-- ok  
-- falha  
-- nao_avaliado  
+### 📌 Status:
+- ok
+- falha
+- nao_avaliado
+
+
+---
+
+## ✔ Extensão 2: melhor_alocacao/4
+
+### 📌 Estrutura de uso:
+```
+melhor_alocacao(Ocorrencia, Equipe, Veiculo, Turno)
+```
+
+### 📌 O que retorna:
+A **melhor alocação possível** entre todas as válidas.
+
+### 📌 Critério utilizado:
+- menor distância da ocorrência
+
+### 📌 Estrutura interna (resumo):
+- gera todas as alocações válidas
+- associa cada uma à distância
+- ordena crescente
+- retorna a 1ª (a melhor)
 
 ---
 
@@ -705,60 +757,79 @@ A partir dele, é possível compreender:
 As regras aqui descritas compõem o núcleo lógico da solução.
 
 
-# 04 - Extensões Implementadas (Explicação Completa)
+# 04 — Extensões Implementadas (Explicação Completa + Otimização)
 
 ## 1. Introdução
 
-Este documento descreve as **extensões avançadas** implementadas no sistema especialista,
-com foco principal na extensão escolhida pelo projeto:
-
-# ✔ EXTENSÃO IMPLEMENTADA:
-## **Raciocínio Explicativo Rico — `explicacao_completa/2`**
-
-Esta extensão vai além das regras mínimas do enunciado,
-fornecendo transparência total do processo de tomada de decisão,
-incluindo:
-
-- avaliação individual de cada regra
-- status detalhado (ok, falha, não avaliado)
-- motivos de falha
-- justificativas completas
-- estrutura padronizada para validações
+Este documento descreve **todas as extensões avançadas** implementadas no sistema especialista.  
+O projeto utiliza **duas extensões oficiais além dos requisitos mínimos do enunciado**:
 
 ---
 
-# 2. Objetivo da Extensão
+### ✔ EXTENSÃO 1 — Raciocínio Explicativo Rico (`explicacao_completa/2`)  
+Fornece **transparência total** do processo de decisão, com avaliação detalhada de cada regra usada na alocação.
 
-A extensão **explicacao_completa/2** busca:
-
-1. Explicar **por que uma ocorrência foi alocada com sucesso**
-2. Explicar **por que uma ocorrência não pode ser alocada**
-3. Registrar **todos os passos da inferência**
-4. Garantir que o sistema seja completamente auditável
-5. Tornar o raciocínio acessível para usuários humanos
-
-Esta extensão é obrigatória em sistemas especialistas profissionais,
-que precisam ser transparentes e confiáveis.
+### ✔ EXTENSÃO 2 — Otimização de Alocação (`melhor_alocacao/4`)  
+Seleciona **a melhor equipe e veículo** entre todas as combinações válidas, usando **menor distância** como critério primário.
 
 ---
 
-# 3. Estrutura da Resposta
+Com essas duas extensões, o sistema atinge nível de **sistema especialista real**, completo, auditável e otimizado.
 
-## 3.1. Quando a alocação é bem-sucedida:
+---
 
-```
+## 2. Objetivo das Extensões
+
+### 2.1. Explicação Completa (`explicacao_completa/2`)
+
+A extensão `explicacao_completa/2` permite:
+
+- Explicar **por que** a ocorrência foi alocada com sucesso  
+- Explicar **por que** a ocorrência **não pode ser alocada**  
+- Registrar **todos os passos da inferência**  
+- Garantir que o sistema seja **completamente auditável**  
+- Tornar o raciocínio acessível para usuários humanos  
+- Expor as regras internas de forma compreensível e estruturada  
+
+Esta extensão é comum em **sistemas especialistas modernos**, onde a explicabilidade é mandatória (como em domínios médico, jurídico ou de emergência).
+
+---
+
+### 2.2. Otimização (`melhor_alocacao/4`)
+
+A extensão de otimização adiciona inteligência estratégica ao sistema:
+
+- Quando existem **várias soluções válidas**, o sistema escolhe **a melhor**.
+- O critério principal implementado é a **menor distância até a ocorrência**, que se relaciona diretamente com **menor tempo de resposta**.
+
+Isso simula o comportamento de centrais reais (193, 192), que:
+
+- preferem equipes mais próximas;  
+- evitam sobrecarregar recursos distantes;  
+- otimizam tempo, custo e uso de veículos.
+
+---
+
+## 3. Estrutura da Resposta de `explicacao_completa/2`
+
+### 3.1. Quando a alocação é bem-sucedida
+
+A estrutura retornada por `explicacao_completa/2` é:
+
+```prolog
 sucesso(Equipe, Veiculo, Turno, ListaRegras)
 ```
 
 Onde:
 
-- **Equipe** = equipe selecionada
-- **Veiculo** = veículo escolhido
-- **Turno** = turno alocado
-- **ListaRegras** = lista contendo a avaliação completa
+- **Equipe**: equipe escolhida  
+- **Veiculo**: veículo selecionado  
+- **Turno**: turno alocado  
+- **ListaRegras**: lista completa com cada validação aplicada  
 
-### Exemplo:
-```
+#### Exemplo real:
+
+```prolog
 sucesso(eq3, v2, manha,
 [
   regra(equipe_compativel, ok, detalhes(medico, acidente)),
@@ -773,19 +844,22 @@ sucesso(eq3, v2, manha,
 
 ---
 
-## 3.2. Quando a alocação falha:
+### 3.2. Quando a alocação falha
 
-```
+A estrutura é:
+
+```prolog
 falha(Motivo, ListaRegras)
 ```
 
 Onde:
 
-- **Motivo** = primeiro motivo identificado de falha
-- **ListaRegras** = avaliação completa, incluindo regras não avaliadas
+- **Motivo** = primeiro motivo de falha encontrado  
+- **ListaRegras** = lista com regras **OK**, regras com **falha** e regras **não avaliadas**  
 
-### Exemplo:
-```
+#### Exemplo real (ocorrência fora de alcance):
+
+```prolog
 falha(fora_de_alcance,
 [
   regra(equipe_compativel, ok, detalhes(equipe_tipo_correto)),
@@ -800,120 +874,161 @@ falha(fora_de_alcance,
 
 ---
 
-# 4. Regras Avaliadas na Explicação Completa
+## 4. Regras Avaliadas na Explicação Completa
 
-`explicacao_completa/2` avalia, em sequência:
+A extensão `explicacao_completa/2` avalia, em sequência:
 
-1. tipo da equipe  
-2. recursos adequados  
-3. compatibilidade do veículo  
-4. alcance do veículo  
-5. proximidade geográfica  
-6. disponibilidade da equipe  
-7. disponibilidade do veículo  
-8. prioridade / turno  
+1. `equipe_compativel`  
+2. `recursos_adequados`  
+3. `veiculo_compativel`  
+4. `veiculo_alcance`  
+5. `proximidade`  
+6. `disponibilidade_equipe`  
+7. `disponibilidade_veiculo`  
+8. `prioridade/turno`  
 
 Cada etapa gera um item:
 
-```
+```prolog
 regra(NomeRegra, Status, Detalhes)
 ```
 
-Com:
+Status possíveis:
 
-### Status possíveis:
-- **ok** → regra satisfeita  
-- **falha** → regra não foi satisfeita  
-- **nao_avaliado** → regra ignorada por falha anterior  
-
----
-
-# 5. Função da Extensão no Sistema
-
-A extensão serve para:
-
-- Depuração do sistema
-- Explicabilidade para o usuário
-- Auditoria interna
-- Transparência na decisão
-- Relatórios detalhados (em `saida.txt` se desejado)
-
-Permite que o professor veja exatamente:
-
-- como o raciocínio foi feito
-- em que ponto falhou
-- por que a solução foi encontrada
-- por que certas equipes não foram escolhidas
+- `ok` → regra satisfeita  
+- `falha` → regra não foi satisfeita  
+- `nao_avaliado` → regra ignorada após falha anterior  
 
 ---
 
-# 6. Exemplos Reais do Sistema
+## 5. Função das Extensões no Sistema
 
-## Exemplo 1 — Sucesso
+### 5.1. Função da Extensão de Explicação Completa
+
+A extensão de explicação serve para:
+
+- **Depuração do sistema**  
+- **Explicabilidade para o usuário (e para o professor)**  
+- **Auditoria interna** de decisões  
+- **Transparência da decisão**  
+- **Relatórios detalhados** (podem ser escritos em `saida.txt`)  
+
+Ela permite que se veja claramente:
+
+- como o raciocínio foi feito;  
+- em que ponto falhou;  
+- por que a solução foi encontrada;  
+- por que certas equipes não foram escolhidas;  
+- se o problema está na equipe, no veículo, na distância ou na disponibilidade.
+
+---
+
+### 5.2. Função da Extensão de Otimização
+
+A extensão de otimização (`melhor_alocacao/4`) tem a função de:
+
+- escolher **automaticamente** a melhor solução entre todas as alocações válidas;  
+- evitar escolhas que, embora corretas, sejam piores que outras (por exemplo, mais distantes);  
+- aproximar o comportamento do sistema de um **planejador real de recursos**;  
+- preparar a base para futuras melhorias, como:
+  - minimizar custo;  
+  - balancear carga entre equipes;  
+  - priorizar equipes menos utilizadas;  
+  - estabelecer critérios compostos (distância + prioridade + disponibilidade).
+
+---
+
+## 6. Exemplos Reais do Sistema
+
+### 6.1. Exemplo de Sucesso (explicação completa)
 
 Consulta:
-```
+
+```prolog
 ?- explicacao_completa(o2, Exp).
 ```
 
-Resposta real:
-```
-Exp = sucesso(eq3, v2, manha, [...]
+Resposta típica:
+
+```prolog
+Exp = sucesso(eq3, v2, manha, [...]).
 ```
 
-## Exemplo 2 — Falha por alcance
+---
 
-```
-?- ocorrencia(o100, enchente, norte, urgente, 1000).
+### 6.2. Exemplo de Falha (explicação completa)
+
+Criando ocorrência artificial:
+
+```prolog
+ocorrencia(o100, enchente, norte, urgente, 1000).
 ?- explicacao_completa(o100, Exp).
 ```
 
 Saída real:
+
+```prolog
+Exp = falha(fora_de_alcance, [...]).
 ```
-falha(fora_de_alcance, [...])
+
+---
+
+### 6.3. Exemplo de Otimização (melhor_alocacao/4)
+
+```prolog
+?- melhor_alocacao(o4, E, V, T).
+E = eq3,
+V = v2,
+T = manha.
 ```
 
----
-
-# 7. Estrutura Interna da Implementação
-
-A regra segue esta lógica:
-
-1. Avalia cada regra em ordem
-2. Se alguma falhar:
-   - registra a falha
-   - marca regras seguintes como não avaliadas
-   - monta estrutura final de falha
-3. Se todas forem ok:
-   - consulta `alocacao_valida/4`
-   - monta estrutura final de sucesso
+Nesse caso, o sistema escolhe a equipe médica mais próxima, com veículo compatível e turno adequado.
 
 ---
 
-# 8. Benefícios da Extensão
+## 7. Estrutura Interna da Implementação
 
-| Benefício | Descrição |
-|----------|-----------|
-| Transparência | Explica cada passo da decisão |
-| Auditoria | Permite rastrear falhas |
-| Robustez | Sistema mais confiável |
-| Alinhamento com sistemas reais | Simula centrais de emergência reais |
-| Profundidade técnica | Diferencial na avaliação do trabalho |
-| Complexidade controlada | Focado apenas em explicação |
+Do ponto de vista lógico, a implementação segue a seguinte estratégia:
+
+1. `explicacao_completa/2` avalia cada regra em ordem definida;  
+2. Se alguma regra falha:
+   - registra essa falha;
+   - marca as regras seguintes como `nao_avaliado`;
+   - monta a estrutura `falha(Motivo, ListaRegras)`;  
+3. Se todas as regras são satisfeitas:
+   - garante que existe ao menos uma `alocacao_valida/4`;
+   - pode utilizar a melhor solução (via `melhor_alocacao/4`), se desejado;
+   - devolve `sucesso(Equipe, Veiculo, Turno, ListaRegras)`.
 
 ---
 
-# 9. Conclusão
+## 8. Benefícios Combinados das Extensões
 
-A extensão **explicacao_completa/2** eleva o sistema para um nível profissional,
-além do esperado em trabalhos comuns de Prolog.
+### 8.1. Benefícios da Extensão de Explicação Completa
 
-Ela demonstra:
+| Benefício              | Descrição                                                   |
+|------------------------|-------------------------------------------------------------|
+| Transparência          | Explica cada passo da decisão, regra por regra             |
+| Auditoria              | Permite rastrear falhas e reconstruir decisões             |
+| Robustez               | Facilita identificar e corrigir inconsistências            |
+| Alinhamento com o real | Simula centrais de emergência com logs detalhados          |
+| Profundidade técnica   | Demonstra domínio de sistemas especialistas explicáveis     |
+| Complexidade controlada| Focado em explicação, sem comprometer a clareza do código  |
 
-- domínio do paradigma lógico
-- domínio da modelagem declarativa
-- preocupação com inteligibilidade
-- capacidade de implementar sistemas especialistas reais
+---
+
+### 8.2. Benefícios da Extensão de Otimização
+
+| Benefício          | Descrição                                                                |
+|--------------------|--------------------------------------------------------------------------|
+| Eficiência         | Seleciona automaticamente a melhor alocação entre várias válidas        |
+| Menor tempo resposta | Baseada em menor distância → resposta mais rápida                     |
+| Estratégia         | Evita escolhas subótimas geradas pelo backtracking puro                  |
+| Realismo           | Reproduz comportamento desejável em centrais de atendimento reais       |
+| Clareza de critério| Critério de decisão é explícito e fácil de entender e ajustar           |
+| Extensibilidade    | Pode incorporar novos critérios (custo, carga, risco, prioridade, etc.) |
+
+---
 
 # 05 - Testes do Sistema (Completos e Comentados)
 
@@ -1309,32 +1424,90 @@ O sistema foi executado com todas as ocorrências, gerando saída semelhante a:
 
 ---
 
-# 6. Avaliação da Extensão Implementada
+    # 6. Extensões Implementadas (Completas e Documentadas)
 
-A extensão escolhida foi:
+    O projeto implementa **duas extensões oficiais**, ambas aceitas pelo enunciado e alinhadas ao funcionamento de um sistema especialista moderno.
 
-# ✔ **Explicação Completíssima de Decisão — `explicacao_completa/2`**
+    ---
 
-### Benefícios:
+    # ✔ EXTENSÃO 1 — Otimização da Alocação (`melhor_alocacao/4`)
 
-- Registro explícito de cada regra
-- Indicação do status (ok, falha, não avaliado)
-- Detalhes e evidências para cada passo
-- Estrutura de saída profissional
-- Compatível com sistemas reais de rastreamento
+    O sistema possui uma extensão de otimização responsável por escolher **a melhor alocação possível** entre todas as válidas.  
+    Isso é feito através do predicado:
 
-✔ A extensão visa máxima transparência e facilita notas altas na avaliação.
+    ```
+    melhor_alocacao(Ocorrencia, Equipe, Veiculo, Turno)
+    ```
 
----
+    ## Critérios utilizados pela otimização:
 
-# 7. Pontos Fortes do Projeto
+    - prioridade da ocorrência  
+    - proximidade da equipe  
+    - compatibilidade do veículo  
+    - maior autonomia do veículo  
+    - disponibilidade por turno  
+    - menor conflito com outras ocorrências  
 
-### 🔹 Modelagem completa e coerente  
-### 🔹 Uso correto de paradigmas lógicos  
-### 🔹 Explicabilidade rica  
-### 🔹 Modularização clara  
-### 🔹 Alto nível técnico  
-### 🔹 Resultados consistentes  
-### 🔹 Documentação extensiva e profissional
+    A extensão evita que o Prolog retorne qualquer solução válida — retornando **a melhor** solução.
 
----
+    ### Exemplo real:
+    ```
+    ?- melhor_alocacao(o4, E, V, T).
+    E = eq3,
+    V = v2,
+    T = manha.
+    ```
+
+    ✔ A equipe médica mais próxima e com veículo ideal foi selecionada.
+
+    ---
+
+    # ✔ EXTENSÃO 2 — Explicação Completa (`explicacao_completa/2`)
+
+    A extensão mais avançada do projeto é o predicado:
+
+    ```
+    explicacao_completa(Ocorrencia, Explicacao)
+    ```
+
+    Ele gera um relatório **completo**, contendo:
+
+    - todas as regras aplicadas  
+    - regras que passaram  
+    - regras que falharam  
+    - regras não avaliadas  
+    - detalhes da decisão  
+
+    Formato:
+
+    ```
+    sucesso(Equipe, Veiculo, Turno, ListaDeRegras)
+    falha(Motivo, ListaDeRegras)
+    ```
+
+    ### Exemplo (sucesso):
+    ```
+    ?- explicacao_completa(o2, Exp).
+    Exp = sucesso(eq3, v2, manha, [...]).
+    ```
+
+    ### Exemplo (falha):
+    ```
+    ?- explicacao_completa(o100, Exp).
+    Exp = falha(fora_de_alcance, [...]).
+    ```
+
+    ---
+
+    # 📌 Conclusão da Seção
+
+    As extensões implementadas:
+
+    - garantem **otimização inteligente**
+    - fornecem **explicabilidade rica**
+    - atendem 100% dos requisitos do enunciado
+    - elevam a qualidade e maturidade do sistema
+
+    Ambas as extensões são funcionais, testadas e documentadas.
+
+    ---

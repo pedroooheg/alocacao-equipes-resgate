@@ -170,5 +170,47 @@ Justificativa:
   - disponivel(v3,noite)
 
 
+=== OCORRENCIA 11 ===
+Ocorrencia: o100 (enchente, norte, urgente, 1000 km)
+Status: IMPOSSIVEL ALOCAR
+Motivo: fora_de_alcance
+
+
+
+=== EXPLICACOES COMPLETAS POR OCORRENCIA ===
+
+[OCORRENCIA o1]
+sucesso(eq1,v1,noite,[regra(equipe_compativel,ok,detalhes(bombeiro,incendio)),regra(recursos_adequados,ok,detalhes([caminhao,escada,mangueira,extintor],incendio)),regra(veiculo_compativel,ok,detalhes(caminhao,incendio)),regra(veiculo_alcance,ok,detalhes(100,40)),regra(proximidade,ok,detalhes(centro,norte)),regra(disponibilidade_equipe,ok,detalhes(eq1,noite)),regra(disponibilidade_veiculo,ok,detalhes(v1,noite)),regra(prioridade_permitida,ok,detalhes(urgente,noite))])
+
+[OCORRENCIA o2]
+sucesso(eq3,v2,manha,[regra(equipe_compativel,ok,detalhes(medico,acidente)),regra(recursos_adequados,ok,detalhes([ambulancia,desfibrilador,oxigenio],acidente)),regra(veiculo_compativel,ok,detalhes(ambulancia,acidente)),regra(veiculo_alcance,ok,detalhes(150,20)),regra(proximidade,ok,detalhes(leste,centro)),regra(disponibilidade_equipe,ok,detalhes(eq3,manha)),regra(disponibilidade_veiculo,ok,detalhes(v2,manha)),regra(prioridade_permitida,ok,detalhes(normal,manha))])
+
+[OCORRENCIA o3]
+sucesso(eq5,v3,noite,[regra(equipe_compativel,ok,detalhes(defesa_civil,enchente)),regra(recursos_adequados,ok,detalhes([barco,gerador,bomba_agua],enchente)),regra(veiculo_compativel,ok,detalhes(barco,enchente)),regra(veiculo_alcance,ok,detalhes(60,50)),regra(proximidade,ok,detalhes(sul,sul)),regra(disponibilidade_equipe,ok,detalhes(eq5,noite)),regra(disponibilidade_veiculo,ok,detalhes(v3,noite)),regra(prioridade_permitida,ok,detalhes(urgente,noite))])
+
+[OCORRENCIA o4]
+sucesso(eq3,v2,manha,[regra(equipe_compativel,ok,detalhes(medico,acidente)),regra(recursos_adequados,ok,detalhes([ambulancia,desfibrilador,oxigenio],acidente)),regra(veiculo_compativel,ok,detalhes(ambulancia,acidente)),regra(veiculo_alcance,ok,detalhes(150,30)),regra(proximidade,ok,detalhes(leste,leste)),regra(disponibilidade_equipe,ok,detalhes(eq3,manha)),regra(disponibilidade_veiculo,ok,detalhes(v2,manha)),regra(prioridade_permitida,ok,detalhes(urgente,manha))])
+
+[OCORRENCIA o5]
+sucesso(eq1,v1,noite,[regra(equipe_compativel,ok,detalhes(bombeiro,incendio)),regra(recursos_adequados,ok,detalhes([caminhao,escada,mangueira,extintor],incendio)),regra(veiculo_compativel,ok,detalhes(caminhao,incendio)),regra(veiculo_alcance,ok,detalhes(100,15)),regra(proximidade,ok,detalhes(centro,centro)),regra(disponibilidade_equipe,ok,detalhes(eq1,noite)),regra(disponibilidade_veiculo,ok,detalhes(v1,noite)),regra(prioridade_permitida,ok,detalhes(normal,noite))])
+
+[OCORRENCIA o6]
+sucesso(eq6,v3,manha,[regra(equipe_compativel,ok,detalhes(defesa_civil,enchente)),regra(recursos_adequados,ok,detalhes([barco,cordas],enchente)),regra(veiculo_compativel,ok,detalhes(barco,enchente)),regra(veiculo_alcance,ok,detalhes(60,45)),regra(proximidade,ok,detalhes(norte,norte)),regra(disponibilidade_equipe,ok,detalhes(eq6,manha)),regra(disponibilidade_veiculo,ok,detalhes(v3,manha)),regra(prioridade_permitida,ok,detalhes(urgente,manha))])
+
+[OCORRENCIA o7]
+sucesso(eq1,v1,noite,[regra(equipe_compativel,ok,detalhes(bombeiro,desabamento)),regra(recursos_adequados,ok,detalhes([caminhao,escada,mangueira,extintor],desabamento)),regra(veiculo_compativel,ok,detalhes(caminhao,desabamento)),regra(veiculo_alcance,ok,detalhes(100,70)),regra(proximidade,ok,detalhes(centro,oeste)),regra(disponibilidade_equipe,ok,detalhes(eq1,noite)),regra(disponibilidade_veiculo,ok,detalhes(v1,noite)),regra(prioridade_permitida,ok,detalhes(urgente,noite))])
+
+[OCORRENCIA o8]
+sucesso(eq3,v2,manha,[regra(equipe_compativel,ok,detalhes(medico,acidente)),regra(recursos_adequados,ok,detalhes([ambulancia,desfibrilador,oxigenio],acidente)),regra(veiculo_compativel,ok,detalhes(ambulancia,acidente)),regra(veiculo_alcance,ok,detalhes(150,35)),regra(proximidade,ok,detalhes(leste,sul)),regra(disponibilidade_equipe,ok,detalhes(eq3,manha)),regra(disponibilidade_veiculo,ok,detalhes(v2,manha)),regra(prioridade_permitida,ok,detalhes(normal,manha))])
+
+[OCORRENCIA o9]
+sucesso(eq1,v1,noite,[regra(equipe_compativel,ok,detalhes(bombeiro,incendio)),regra(recursos_adequados,ok,detalhes([caminhao,escada,mangueira,extintor],incendio)),regra(veiculo_compativel,ok,detalhes(caminhao,incendio)),regra(veiculo_alcance,ok,detalhes(100,55)),regra(proximidade,ok,detalhes(centro,leste)),regra(disponibilidade_equipe,ok,detalhes(eq1,noite)),regra(disponibilidade_veiculo,ok,detalhes(v1,noite)),regra(prioridade_permitida,ok,detalhes(urgente,noite))])
+
+[OCORRENCIA o10]
+sucesso(eq5,v3,noite,[regra(equipe_compativel,ok,detalhes(defesa_civil,enchente)),regra(recursos_adequados,ok,detalhes([barco,gerador,bomba_agua],enchente)),regra(veiculo_compativel,ok,detalhes(barco,enchente)),regra(veiculo_alcance,ok,detalhes(60,25)),regra(proximidade,ok,detalhes(sul,centro)),regra(disponibilidade_equipe,ok,detalhes(eq5,noite)),regra(disponibilidade_veiculo,ok,detalhes(v3,noite)),regra(prioridade_permitida,ok,detalhes(normal,noite))])
+
+[OCORRENCIA o100]
+falha(fora_de_alcance,[regra(equipe_compativel,ok,detalhes(equipe_tipo_correto)),regra(recursos_adequados,ok,detalhes(equipe_tem_recurso)),regra(veiculo_compativel,ok,detalhes(ha_veiculo_adequado_em_tipo)),regra(veiculo_alcance,falha,detalhes(sem_alcance_suficiente)),regra(proximidade,nao_avaliado,detalhes(nao_testado)),regra(disponibilidade_equipe,nao_avaliado,detalhes(nao_testado)),regra(disponibilidade_veiculo,nao_avaliado,detalhes(nao_testado)),regra(prioridade_permitida,nao_avaliado,detalhes(nao_testado))])
+
 
 === FIM DA EXECUCAO ===
